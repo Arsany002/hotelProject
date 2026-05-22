@@ -1,0 +1,32 @@
+[
+  {
+    "id": "checkin-checkout",
+    "topic": "policies",
+    "title": "Check-in and check-out times",
+    "text": "Standard check-in is from 3:00 PM and check-out is by 11:00 AM. Early check-in and late check-out are subject to availability and may incur a fee equal to one night's rate if extended past 6:00 PM."
+  },
+  {
+    "id": "cancellation",
+    "topic": "policies",
+    "title": "Cancellation policy",
+    "text": "Reservations cancelled more than 48 hours before check-in receive a full refund. Cancellations within 48 hours are charged for the first night. No-shows are charged the full stay."
+  },
+  {
+    "id": "children",
+    "topic": "policies",
+    "title": "Children and extra beds",
+    "text": "Children under 6 stay free when using existing bedding. Rollaway beds can be added to Double Plus and Suite rooms for 25 USD per night, subject to availability."
+  },
+  {
+    "id": "pets",
+    "topic": "policies",
+    "title": "Pet policy",
+    "text": "Small pets under 10kg are welcome in standard rooms for a one-time cleaning fee of 30 USD. Suites and the Penthouse are pet-free."
+  },
+  {
+    "id": "payment",
+    "topic": "policies",
+    "title": "Accepted payments",
+    "text": "We accept Visa, Mastercard, American Express, and cash at check-in. Bookings made through the AI concierge are confirmed instantly; payment is collected at check-in unless a deposit is requested."
+  }
+]

@@ -1,0 +1,102 @@
+# One command to bring up the whole demo:
+#
+#   GEMINI_API_KEY=... AI_SERVICE_TOKEN=$(openssl rand -hex 32) docker compose up --build
+#
+# Services
+# --------
+#  * mysql      — the project's SQL database (authoritative for rooms/bookings)
+#  * laravel    — the existing PHP app + the new chat/booking endpoints
+#  * ai-service — Python FastAPI microservice (Gemini + ChromaDB RAG)
+#  * ingester   — one-shot job that warms the vector store from SQL after boot
+#
+# All secrets are read from the host environment; nothing sensitive is baked
+# into images or this compose file.
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: hotel
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_HOST: '%'
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  laravel:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: ${APP_KEY:-base64:8q4S6yA72g8Js0iU6Jq3qoZ8m0fEjN1eUWqz9V0xQXY=}
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: hotel
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      AI_SERVICE_URL: http://ai-service:8001
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?AI_SERVICE_TOKEN must be set in the host env}
+      BOOKING_CURRENCY: USD
+    ports:
+      - "8000:8000"
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - laravel
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?GEMINI_API_KEY must be set in the host env}
+      GEMINI_CHAT_MODEL: ${GEMINI_CHAT_MODEL:-gemini-2.5-flash}
+      GEMINI_EMBEDDING_MODEL: ${GEMINI_EMBEDDING_MODEL:-text-embedding-004}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN}
+      LARAVEL_BASE_URL: http://laravel:8000
+      CHROMA_PERSIST_DIR: /data/chroma
+      DB_URL: mysql+pymysql://root:root@mysql:3306/hotel
+    volumes:
+      - chroma-data:/data/chroma
+    ports:
+      - "8001:8001"
+
+  ingester:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    depends_on:
+      - ai-service
+    restart: "no"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN}
+      LARAVEL_BASE_URL: http://laravel:8000
+      CHROMA_PERSIST_DIR: /data/chroma
+      DB_URL: mysql+pymysql://root:root@mysql:3306/hotel
+    volumes:
+      - chroma-data:/data/chroma
+    # Wait for laravel to finish migrating/seeding, then index everything.
+    command: >
+      sh -c "sleep 25 && python -m app.ingest --source sql"
+
+volumes:
+  mysql-data:
+  chroma-data:

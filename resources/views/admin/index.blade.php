@@ -9,5 +9,6 @@
       <!-- Sidebar Navigation end-->
       @include('admin.body')
         @include('admin.footer')
+        @include('components.chat-widget')
   </body>
 </html>

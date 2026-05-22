@@ -25,3 +25,11 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# AI microservice
+/ai-service/.env
+/ai-service/data/chroma/
+/ai-service/.venv
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -36,5 +36,7 @@
       <!-- end contact -->
       <!--  footer -->
       @include('home.footer')
+      <!-- AI Chat Widget -->
+      @include('components.chat-widget')
    </body>
 </html>
