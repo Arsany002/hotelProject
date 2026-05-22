@@ -56,3 +56,84 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+---
+
+## AI Concierge Chatbot
+
+This project ships with an AI concierge chatbot powered by **Gemini** with
+**RAG** over the project's SQL database and **agentic function calling** for
+real-time pricing, availability, and bookings.
+
+### High-level architecture
+
+```
+Browser  ──►  Laravel /api/chat (CSRF-protected proxy, persists transcript)
+                  │ Bearer AI_SERVICE_TOKEN
+                  ▼
+            FastAPI microservice (ai-service/)
+              ├─ ChromaDB vector store (Gemini embeddings)
+              └─ Gemini chat with function calling
+                       │ Bearer AI_SERVICE_TOKEN
+                       ▼
+                 Laravel /api/ai/tools/* — authoritative SQL writes/reads
+                       │
+                       ▼
+                  MySQL (rooms, bookings, audit_logs)
+```
+
+- **RAG** answers descriptive questions (policies, amenities, room copy).
+- **Live SQL via tool calls** answers every number (price/availability) and
+  performs every write (bookings) — so the model can never serve stale data.
+- **Bookings are transactional and idempotent** via `Idempotency-Key`.
+- **PII** (emails, phones, payment tokens) is masked everywhere it is logged
+  or audited — see `app/Support/Pii.php` and `ai-service/app/logging_utils.py`.
+
+### Where to put the Gemini key
+
+- **File**: `.env` (gitignored — never commit; copy from `.env.example`)
+- **Variable**: `GEMINI_API_KEY`
+- **Mirrored**: `ai-service/.env` (also gitignored)
+
+### Quick start (Docker — one command)
+
+```bash
+cp .env.example .env
+cp ai-service/.env.example ai-service/.env
+# Put your Gemini key in BOTH .env files (only the ai-service actually reads it).
+export GEMINI_API_KEY=...
+export AI_SERVICE_TOKEN=$(openssl rand -hex 32)
+
+docker compose up --build
+```
+
+Then open <http://localhost:8000> and click the 💬 button in the bottom-right.
+
+### Quick start (without Docker)
+
+```bash
+# 1. Laravel
+composer install
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve   # http://localhost:8000
+
+# 2. AI microservice (in another terminal)
+cd ai-service
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m app.ingest --source laravel        # seed the vector store
+uvicorn app.main:app --host 0.0.0.0 --port 8001
+```
+
+### Tests
+
+```bash
+# PHP (Laravel)
+php artisan test
+
+# Python (ai-service)
+cd ai-service && pytest -q
+```
+
+See `ai-service/README.md` for full microservice docs and cost estimates.

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "wifi",
+    "topic": "amenities",
+    "title": "Wi-Fi",
+    "text": "High-speed Wi-Fi (300 Mbps) is included free of charge in every room and across all public areas."
+  },
+  {
+    "id": "breakfast",
+    "topic": "amenities",
+    "title": "Breakfast",
+    "text": "Buffet breakfast is served daily from 6:30 AM to 10:30 AM in the lobby restaurant. It's included with Double, Suite, and Deluxe rooms and can be added to Single rooms for 18 USD per person."
+  },
+  {
+    "id": "spa",
+    "topic": "amenities",
+    "title": "Spa and wellness",
+    "text": "The on-site spa offers massages, sauna, and a heated indoor pool. Suite and Deluxe guests receive complimentary daily access; other guests can purchase a 25 USD day pass."
+  },
+  {
+    "id": "parking",
+    "topic": "amenities",
+    "title": "Parking",
+    "text": "Valet and self-parking are available on-site for 20 USD per night. EV charging stations are free for guests."
+  },
+  {
+    "id": "accessibility",
+    "topic": "amenities",
+    "title": "Accessibility",
+    "text": "All floors are wheelchair accessible. Two single rooms and one suite are ADA-compliant with roll-in showers; please request these when booking."
+  }
+]
