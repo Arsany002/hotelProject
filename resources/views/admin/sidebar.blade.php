@@ -11,7 +11,7 @@
         </div>
         <!-- Sidebar Navidation Menus--><span class="heading">Main</span>
         <ul class="list-unstyled">
-                <li class="active"><a href="index.html"> <i class="icon-home"></i>Home </a></li>
+                <li class="active"><a href="{{url('home')}}"> <i class="icon-home"></i>Home </a></li>
               
                 <li><a href="#exampledropdownDropdown" aria-expanded="false" data-toggle="collapse"> <i class="icon-windows"></i>Hotel Rooms</a>
                   <ul id="exampledropdownDropdown" class="collapse list-unstyled ">
@@ -20,7 +20,10 @@
                    
                   </ul>
                 </li>
-                
+                 <li class="active"><a href="{{url('bookings')}}"> <i class="icon-home"></i>Bookings </a></li>
+                 <li class="active"><a href="{{url('galleries')}}"> <i class="icon-home"></i>Gallery </a></li>
+                 <li class="active"><a href="{{url('messages')}}"> <i class="icon-home"></i>Messages </a></li>
+                 
         
         </ul>
       </nav>

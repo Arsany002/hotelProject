@@ -112,7 +112,7 @@
 
                                         <td class="text-end">
                                             <div class="d-flex justify-content-end gap-2">
-                                                <a href="{{ url('room_details', $room->id) }}"
+                                                <a href="{{ url('show_room', $room->id) }}"
                                                     class="btn btn-sm custom-btn-show">
                                                     <i class="fa fa-eye me-1"></i> Show
                                                 </a>

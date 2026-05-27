@@ -1,0 +1,28 @@
+/* Fix Dropdown Background and Text Color */
+.profile-dropdown-menu {
+    background-color: #2d3035 !important;
+    border: 1px solid #444951 !important;
+}
+
+.profile-dropdown-menu .dropdown-item {
+    color: #ffffff !important;
+    /* Forces text to white */
+    padding: 10px 20px !important;
+    transition: all 0.3s ease;
+}
+
+.profile-dropdown-menu .dropdown-item:hover {
+    background-color: #db6574 !important;
+    /* Pink/Red theme */
+    color: #ffffff !important;
+}
+
+/* Ensure the divider matches the dark theme */
+.profile-dropdown-menu .dropdown-divider {
+    border-top: 1px solid #444951 !important;
+}
+
+/* Fix visibility for the Log Out button text */
+.custom-logout-btn {
+    color: #ffffff !important;
+}
